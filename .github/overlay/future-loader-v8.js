@@ -39,7 +39,10 @@
 
   const loadOriginal = () => {
     ensureStylesheet('/cinematic-reel.css?build=original-cinematic', 'data-cinematic-reel-css');
-    loadScript('/cinematic-reel.js?build=original-cinematic', 'data-cinematic-reel');
+    ensureStylesheet('/cinematic-a11y.css?build=original-cinematic', 'data-cinematic-a11y-css');
+    loadScript('/cinematic-reel.js?build=original-cinematic', 'data-cinematic-reel', () => {
+      loadScript('/cinematic-a11y.js?build=original-cinematic', 'data-cinematic-a11y');
+    });
     if (document.querySelector('script[data-future-ui]')) {
       loadPolish();
       return;
