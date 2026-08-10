@@ -1,0 +1,46 @@
+/* Accessibility hardening for the cinematic reel without changing its visual identity. */
+.cinematic-progress button {
+  min-width: 28px;
+  height: 28px !important;
+  background: transparent !important;
+  overflow: visible !important;
+}
+.cinematic-progress button::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 3px;
+  transform: translateY(-50%);
+  background: rgba(255,255,255,.12);
+}
+.cinematic-progress button::after {
+  top: 50% !important;
+  bottom: auto !important;
+  height: 3px !important;
+  transform-origin: left center !important;
+}
+.cinematic-progress button[aria-current="step"]::before {
+  background: rgba(61,230,255,.2);
+}
+.cinematic-progress button:focus-visible,
+.cinematic-toggle:focus-visible,
+.cinematic-director:focus-visible,
+.cinematic-director-exit:focus-visible {
+  outline: 2px solid #f5f8ff;
+  outline-offset: 3px;
+}
+.cinematic-director-exit {
+  min-height: 40px;
+}
+
+@media (max-width: 760px) {
+  .cinematic-progress button { min-width: 36px; }
+  .cinematic-director { min-height: 36px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cinematic-flare { display: none !important; }
+  .cinematic-reel { scroll-behavior: auto !important; }
+}
