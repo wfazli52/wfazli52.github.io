@@ -196,13 +196,55 @@ def lab_page(title: str, subtitle: str, goals: list[str], evidence: list[str], c
     goals_html = "".join(f"<li>{html.escape(item)}</li>" for item in goals)
     evidence_html = "".join(f"<li>{html.escape(item)}</li>" for item in evidence)
     return f'''<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{html.escape(title)} · Abdul Fazli</title><meta name="description" content="Planned data-center portfolio lab for Abdul Fazli.">
-<style>:root{{color-scheme:dark}}*{{box-sizing:border-box}}body{{margin:0;background:#080a10;color:#eef3ff;font:16px/1.65 system-ui,sans-serif}}main{{max-width:920px;margin:auto;padding:64px 24px 100px}}a{{color:#66eaff}}.mono{{font:12px ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:#7f899e}}h1{{font-size:clamp(42px,8vw,82px);line-height:.94;letter-spacing:-.055em;margin:18px 0 24px}}h2{{margin-top:44px;font-size:24px}}.status{{display:inline-block;border:1px solid #557cff;padding:7px 10px;color:#9fb2ff;font:11px ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase}}.card{{border:1px solid #27304a;background:#0d111b;padding:24px;margin-top:26px}}li{{margin:.55rem 0}}.warn{{border-left:2px solid #ffc85e;padding-left:14px;color:#c8cfdd}}footer{{margin-top:64px;padding-top:22px;border-top:1px solid #27304a}}</style></head>
-<body><main><a class="mono" href="/">← Back to portfolio</a><p class="mono">Abdul Fazli · Data Center Lab Plan</p><span class="status">Planned · evidence not yet claimed</span><h1>{html.escape(title)}</h1><p>{html.escape(subtitle)}</p>
-<p class="warn">This is a build plan, not a claim that the lab is complete. Status changes only after Abdul runs the work and publishes his own sanitized evidence.</p>
-<section class="card"><h2>Build goals</h2><ul>{goals_html}</ul></section><section class="card"><h2>Evidence checklist</h2><ul>{evidence_html}</ul></section><section class="card"><h2>Upstream tools / references</h2><ul>{credit_html}</ul><p>Upstream source remains credited to its original maintainers. Abdul's portfolio will document only his lab configuration, testing, troubleshooting, and conclusions.</p></section>
-<footer><a href="https://github.com/wfazli52">GitHub profile</a> · <a href="/">Portfolio home</a></footer></main></body></html>'''
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080a10">
+<title>{html.escape(title)} · Abdul Fazli</title><meta name="description" content="Planned, evidence-first data-center portfolio lab for Abdul Fazli.">
+<style>
+:root{{color-scheme:dark;--bg:#080a10;--panel:#0d111b;--ink:#eef3ff;--mute:#aab4c8;--soft:#7f899e;--line:#27304a;--cyan:#66eaff;--blue:#557cff;--amber:#ffc85e}}
+*{{box-sizing:border-box}}
+html{{scroll-behavior:smooth}}
+body{{margin:0;background:radial-gradient(circle at 80% -10%,#15203d 0,transparent 34rem),var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}}
+a{{color:var(--cyan);text-underline-offset:.2em}}
+a:hover{{text-decoration-thickness:2px}}
+a:focus-visible{{outline:3px solid var(--amber);outline-offset:4px;border-radius:2px}}
+.skip{{position:absolute;left:18px;top:-80px;z-index:10;background:var(--ink);color:#080a10;padding:10px 14px;font-weight:700;text-decoration:none}}
+.skip:focus{{top:18px}}
+main{{max-width:1040px;margin:auto;padding:52px 24px 96px}}
+.topline{{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}}
+.mono{{font:12px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}}
+.status{{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--blue);padding:7px 10px;color:#b8c5ff;font:700 11px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.09em;text-transform:uppercase;background:rgba(85,124,255,.08)}}
+.status::before{{content:"";width:7px;height:7px;border-radius:50%;background:var(--amber);box-shadow:0 0 18px rgba(255,200,94,.55)}}
+h1{{max-width:900px;font-size:clamp(42px,8vw,82px);line-height:.94;letter-spacing:-.055em;margin:18px 0 22px}}
+.lede{{max-width:780px;font-size:clamp(18px,2.4vw,22px);line-height:1.55;color:#cdd5e4;margin:0}}
+.quick{{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:28px 0 20px}}
+.quick div{{min-width:0;border:1px solid var(--line);background:rgba(13,17,27,.86);padding:16px 18px}}
+.quick dt{{margin:0 0 7px;font:700 10px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}}
+.quick dd{{margin:0;font-weight:750;line-height:1.3;color:var(--ink)}}
+.lab-nav{{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 24px}}
+.lab-nav a{{min-height:44px;display:inline-flex;align-items:center;border:1px solid var(--line);background:#0b101b;padding:9px 13px;color:#dfe7f7;text-decoration:none;font-weight:650}}
+.lab-nav a:hover{{border-color:var(--cyan);color:white}}
+.warn{{margin:0;border-left:3px solid var(--amber);background:rgba(255,200,94,.06);padding:16px 18px;color:#d1d7e3}}
+.cards{{display:grid;gap:18px;margin-top:28px}}
+.card{{scroll-margin-top:18px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(16,23,39,.96),rgba(11,15,25,.96));padding:clamp(22px,4vw,32px)}}
+.card h2{{margin:0 0 16px;font-size:clamp(22px,3vw,28px);line-height:1.15}}
+ul{{padding-left:1.25rem}}
+li{{margin:.62rem 0}}
+.card p:last-child{{margin-bottom:0}}
+footer{{display:flex;gap:18px;flex-wrap:wrap;margin-top:54px;padding-top:22px;border-top:1px solid var(--line)}}
+@media(max-width:680px){{main{{padding:36px 18px 72px}}.quick{{grid-template-columns:1fr}}h1{{font-size:clamp(40px,14vw,66px)}}.lab-nav{{display:grid;grid-template-columns:1fr 1fr}}.lab-nav a{{justify-content:center;text-align:center}}}}
+@media(max-width:430px){{.lab-nav{{grid-template-columns:1fr}}}}
+@media(prefers-reduced-motion:reduce){{html{{scroll-behavior:auto}}}}
+@media print{{:root{{color-scheme:light}}body{{background:white;color:#111}}main{{max-width:none;padding:0}}.skip,.lab-nav{{display:none}}a{{color:#111}}.mono,.quick dt{{color:#555}}.lede,.warn{{color:#222}}.status{{color:#111;border-color:#555;background:none}}.quick div,.card{{break-inside:avoid;background:white;border-color:#bbb}}footer{{border-color:#bbb}}}}
+</style></head>
+<body><a class="skip" href="#main">Skip to lab plan</a><main id="main">
+<header><div class="topline"><a class="mono" href="/">← Back to portfolio</a><span class="mono">Abdul Fazli · Data Center Lab Plan</span></div>
+<p><span class="status">Planned · evidence not yet claimed</span></p><h1>{html.escape(title)}</h1><p class="lede">{html.escape(subtitle)}</p>
+<dl class="quick" aria-label="Recruiter quick scan"><div><dt>Status</dt><dd>Planned</dd></div><div><dt>Proof</dt><dd>Evidence required</dd></div><div><dt>Scope</dt><dd>Lab plan</dd></div></dl>
+<nav class="lab-nav" aria-label="Lab page sections"><a href="#goals">Build goals</a><a href="#evidence">Evidence checklist</a><a href="#references">Tools / references</a></nav>
+<p class="warn"><strong>Evidence policy:</strong> this is a build plan, not a claim that the lab is complete. Status changes only after Abdul runs the work and publishes his own sanitized evidence.</p></header>
+<div class="cards"><section class="card" id="goals" aria-labelledby="goals-title"><h2 id="goals-title">Build goals</h2><ul>{goals_html}</ul></section>
+<section class="card" id="evidence" aria-labelledby="evidence-title"><h2 id="evidence-title">Evidence checklist</h2><ul>{evidence_html}</ul></section>
+<section class="card" id="references" aria-labelledby="references-title"><h2 id="references-title">Upstream tools / references</h2><ul>{credit_html}</ul><p>Upstream source remains credited to its original maintainers. Abdul's portfolio will document only his lab configuration, testing, troubleshooting, and conclusions.</p></section></div>
+<footer><a href="https://github.com/wfazli52">GitHub profile</a><a href="/">Portfolio home</a></footer></main></body></html>'''
 
 labs = {
     "enterprise-network.html": ("Enterprise VLAN & Routing Lab", "A repeatable Cisco networking exercise focused on segmentation, services, policy, acceptance testing, and troubleshooting.", ["Design VLANs and IPv4 subnets", "Configure access/trunk ports and inter-VLAN routing", "Add DHCP/DNS services and an ACL", "Inject at least three controlled faults and restore service"], ["Topology diagram", "Address/VLAN plan", "Sanitized configs", "Acceptance-test matrix", "Troubleshooting log", "Final validation summary"], []),
