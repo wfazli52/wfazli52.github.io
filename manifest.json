@@ -1,12 +1,11 @@
 {
-  "name": "Abdul Fazli \u00b7 Infrastructure Specimen",
-  "short_name": "Infra Specimen",
-  "description": "An interactive data center and networking portfolio template.",
+  "name": "Abdul Fazli · Data Center & Infrastructure Portfolio",
+  "short_name": "Abdul Fazli",
+  "description": "Evidence-first portfolio for data-center, networking, Linux, hardware, and infrastructure operations.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#101014",
   "theme_color": "#101014",
-  "orientation": "portrait-primary",
   "icons": [
     {
       "src": "/favicon.svg",
