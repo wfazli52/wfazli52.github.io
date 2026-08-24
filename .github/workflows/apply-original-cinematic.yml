@@ -80,7 +80,7 @@ jobs:
           test -s cinematic-reel.css
           test -s cinematic-reel.js
           test -s future-loader.js
-          grep -q 'DIRECTOR CUT' cinematic-reel.js
+          grep -q 'FULLSCREEN VIEW' cinematic-reel.js
           grep -q '/cinematic-reel.css?build=original-cinematic' future-loader.js
           grep -q '/cinematic-reel.js?build=original-cinematic' future-loader.js
           grep -q 'future-loader.js?build=original-cinematic' index.html
