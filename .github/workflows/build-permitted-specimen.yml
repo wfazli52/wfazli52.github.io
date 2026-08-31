@@ -158,11 +158,20 @@ jobs:
           path.write_text(text, encoding='utf-8')
           PY
 
+      - name: Preserve custom recovery page
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s 404.html
+          cp 404.html _reference/app/dist/404.html
+
       - name: Validate production output
         shell: bash
         run: |
           set -euo pipefail
           test -s _reference/app/dist/index.html
+          test -s _reference/app/dist/404.html
+          grep -q 'Page not found' _reference/app/dist/404.html
           test -d _reference/app/dist/assets
           test "$(find _reference/app/dist/assets -type f -name '*.js' | wc -l)" -ge 3
           test "$(find _reference/app/dist/assets -type f -name '*.css' | wc -l)" -ge 1
@@ -210,14 +219,11 @@ jobs:
           rm -rf /tmp/permitted-specimen-site
           mkdir -p /tmp/permitted-specimen-site
           cp -a _reference/app/dist/. /tmp/permitted-specimen-site/
-          cp /tmp/permitted-specimen-site/index.html /tmp/permitted-specimen-site/404.html
-          touch /tmp/permitted-specimen-site/.nojekyll
-
           cp scripts/prepare-permitted-specimen.py /tmp/prepare-permitted-specimen.py
           cp scripts/personalize-abdul.py /tmp/personalize-abdul.py
           cp scripts/add-network-engineering-plan.py /tmp/add-network-engineering-plan.py
           rm -rf _reference
-          find . -mindepth 1 -maxdepth 1 ! -name .git ! -name .github -exec rm -rf {} +
+          find . -mindepth 1 -maxdepth 1 ! -name .git ! -name .github ! -name 404.html -exec rm -rf {} +
           mkdir -p scripts
           cp /tmp/prepare-permitted-specimen.py scripts/prepare-permitted-specimen.py
           cp /tmp/personalize-abdul.py scripts/personalize-abdul.py
